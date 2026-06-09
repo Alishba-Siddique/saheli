@@ -1,7 +1,17 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)"
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npm install *)",
+      "Bash(npm ls *)",
+      "Bash(node scratch-screenshot.mjs)",
+      "Bash(rm -rf scratch-screenshot.mjs screenshots)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(pkill -f \"next-server\")",
+      "Bash(npm uninstall *)",
+      "Bash(node scratch-make-tone.mjs)",
+      "Bash(node scratch-voice-test.mjs)",
+      "Bash(node scratch-avatar.mjs)"
     ]
   }
 }

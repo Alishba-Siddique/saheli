@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Warm, grounded earth tones — terracotta dominant, sage as the single calm accent */
+  --color-sand: #fbf2ea;
+  --color-sand-deep: #f3e3d6;
+  --color-paper: #fffaf5;
+  --color-terracotta: #c1623f;
+  --color-terracotta-deep: #a14a2c;
+  --color-terracotta-tint: #f6ddd0;
+  --color-ink: #3a2c24;
+  --color-ink-soft: #6f5d52;
+  --color-sage: #7a9180;
+  --color-sage-deep: #5e7565;
+  --color-line: #e7d6c8;
+
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+  --font-latin: "Fraunces", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-sand);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-latin);
+}
+
+[dir="rtl"],
+.urdu {
+  font-family: var(--font-urdu);
+  direction: rtl;
+  line-height: 2.15;
+  letter-spacing: 0;
+}
+
+.latin {
+  font-family: var(--font-latin);
+}
+
+/* Slim, warm scrollbar for the chat thread */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
 }
