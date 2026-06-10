@@ -14,6 +14,35 @@ A voice-first, Urdu-language WhatsApp-style navigator that guides women through 
 - **Always-visible disclaimer**: "Saheli guides you. It does not diagnose. Always see a doctor." — pinned to the chat header
 - **Mobile-first, 9:16 friendly**: Designed to film beautifully on a phone screen
 
+## Screenshots
+
+**Intro — Saheli greets, pinned disclaimer always visible**
+![Intro screen](./public/screenshots/01-intro.png)
+
+**Acknowledgment & reassurance**
+![Acknowledgment](./public/screenshots/02-acknowledgment.png)
+
+**Situation chips — "What has happened so far?"**
+![Chips prompt](./public/screenshots/03-chips-prompt.png)
+
+**Select and send**
+![Chips selected](./public/screenshots/04-chips-selected.png)
+
+**Saheli's guidance — "The next step is an ultrasound"**
+![Guidance](./public/screenshots/05-guidance.png)
+
+**Practical next-step detail**
+![Ultrasound detail](./public/screenshots/06-ultrasound-detail.png)
+
+**Result explainer — "Benign does not mean cancer, but you must recheck"**
+![Result explainer](./public/screenshots/07-result-explainer.png)
+
+**Recheck reminder card with "Set a reminder" button**
+![Reminder card](./public/screenshots/08-reminder-card.png)
+
+**Closing — Saheli affirms courage**
+![Closing](./public/screenshots/09-closing.png)
+
 ## Quick Start
 
 ```bash

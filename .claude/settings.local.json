@@ -12,7 +12,8 @@
       "Bash(node scratch-make-tone.mjs)",
       "Bash(node scratch-voice-test.mjs)",
       "Bash(node scratch-avatar.mjs)",
-      "Bash(rm -rf scratch-demo.mjs screenshots)"
+      "Bash(rm -rf scratch-demo.mjs screenshots)",
+      "Bash(rm scratch-shots.mjs)"
     ]
   }
 }
