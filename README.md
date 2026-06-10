@@ -1,36 +1,138 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Saheli (سہیلی) — Breast Diagnostic Navigator
 
-## Getting Started
+A voice-first, Urdu-language WhatsApp-style navigator that guides women through the breast-diagnostic journey with clarity, dignity, and care.
 
-First, run the development server:
+**Saheli** (meaning "woman's closest female friend") is a **step-by-step guide**, not a comforter — it gives a clear next step every time. It is built as a high-fidelity prototype for a 2-minute pitch reel, designed to look and feel real on camera while remaining safe, private, and focused.
+
+## Features
+
+- **Bilingual interface**: Urdu (RTL, Noto Nastaliq) + English subtitles (toggle in header)
+- **Real voice recording**: Tap "Talk to me" to record your own voice note via the device microphone — waveform visualization and playback included
+- **Real Urdu text-to-speech**: Speaker button on each of Saheli's messages reads the Urdu text aloud via the browser's SpeechSynthesis API
+- **Warm, grounded design**: Terracotta and sage palette, generous spacing, no pink-ribbon clichés or corporate slop
+- **Hardcoded, clinician-safe journey**: Single scripted conversation thread covering lump discovery → situation questions → ultrasound guidance → benign result explanation → recheck reminder
+- **Always-visible disclaimer**: "Saheli guides you. It does not diagnose. Always see a doctor." — pinned to the chat header
+- **Mobile-first, 9:16 friendly**: Designed to film beautifully on a phone screen
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Open http://localhost:3000 in your browser
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On first load, you'll be asked to grant microphone permission. If denied, the demo continues with a fallback. TTS voice availability depends on your device; Android and Edge typically have better Urdu voices than desktop Chrome.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js 16** (App Router) + TypeScript
+- **Tailwind CSS 4** with custom CSS variables for the warm color palette
+- **Framer Motion** for staggered reveals and voice-note waveform animations
+- **Noto Nastaliq Urdu** + **Fraunces** (serif Latin) for typography
+- **Lucide React** for icons
+- **Web Audio API** for waveform analysis from real recordings
+- **SpeechSynthesis API** for Urdu text-to-speech
+- **MediaRecorder API** for voice recording
 
-## Learn More
+No backend, no database, no real AI, no real WhatsApp integration — all state lives in React.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout with fonts and theme
+│   ├── globals.css         # Color palette, font stacks
+│   └── page.tsx            # Entry point
+├── components/saheli/
+│   ├── chat-screen.tsx     # Main orchestrator + state management
+│   ├── message-bubble.tsx  # Saheli & user messages (with TTS button)
+│   ├── voice-note-bubble.tsx    # Real audio playback + waveform
+│   ├── voice-recorder-button.tsx # Mic permission + recording UI
+│   ├── chip-question.tsx   # Tappable situation options
+│   ├── reminder-card.tsx   # Recheck-date card with confirmation
+│   ├── chat-header.tsx     # Title, online status, subtitle toggle
+│   ├── pinned-disclaimer.tsx    # Always-visible safety notice
+│   ├── avatar.tsx          # Saheli's avatar (centered Urdu glyph)
+│   ├── bilingual-text.tsx  # Urdu + English subtitle rendering
+│   ├── speech-context.tsx  # TTS provider (SpeechSynthesis)
+│   ├── subtitle-context.tsx # EN subtitle toggle state
+│   ├── typing-indicator.tsx # Animated dots during Saheli's turn
+│   └── divider-label.tsx   # Time-skip label (e.g., "A few days later")
+└── lib/
+    ├── journey.ts          # Hardcoded chat script (all steps)
+    ├── use-voice-recorder.ts    # Mic recording + waveform analysis
+    └── utils.ts            # cn() utility for class merging
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## The Journey (What Plays)
 
-## Deploy on Vercel
+1. **Intro** — Saheli greets in Urdu, explains her role, invites the user to speak
+2. **Voice note** — User records her own message (or skips to continue); transcript displays after playback
+3. **Situation chips** — Saheli asks tappable questions (have you seen a doctor? had an ultrasound?)
+4. **Guidance** — Saheli explains the next step (ultrasound) with reassurance and practical tips
+5. **Time skip** — Visual divider ("A few days later — the report arrived")
+6. **Result explainer** — User expresses relief; Saheli explains "benign" (bay-zarar) means not cancer, but requires rechecking
+7. **Reminder card** — Tap "Set a reminder" for the six-month follow-up check
+8. **Closing** — Saheli affirms the user's courage and availability
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All text is pre-written in clinician-reviewed Urdu. Saheli never diagnoses, never gives treatment advice — only guidance and clarity.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Hard Rules (Do Not Break)
+
+1. **No diagnosis, no treatment advice.** Saheli guides *process* and explains *terminology*. Every reply points forward to a clinician.
+2. **Urdu-first.** Real Nastaliq script, RTL. English is a subtitle for admissions panels, not the main voice.
+3. **Private.** No login, no account, no public labels. The word "gilti" (لٹی) appears in the chat, never as a billboard.
+4. **Voice is real or simulated, never fake-real.** Real recording + playback, real TTS, or animated simulated waveforms — not synthetic pretense.
+5. **No em dashes in copy or comments.** Use endash (–) or rewrite.
+
+## Building & Deploying
+
+```bash
+# Type-check and build
+npm run build
+
+# Start production server
+npm start
+
+# Deploy to Vercel (free tier)
+vercel deploy
+```
+
+The prototype is fully static (no API routes, no backend). Once built, it runs client-side only. TTS and mic recording work entirely in the browser.
+
+## Known Limitations
+
+- **No speech-to-text.** The user's recorded voice note is real, but the transcript is always the same scripted line. A real product would use speech-to-text (e.g., Deepgram, Google Cloud Speech) to transcribe what she actually said.
+- **Urdu TTS quality depends on device.** Android and Windows 11 Edge ship with better Urdu voices than desktop Chrome. Test on your filming device beforehand.
+- **Simulated vs. real.** The intro's "Talk to me" button now opens a real mic recorder. If testing without mic permission, use "Continue anyway" to see the rest of the flow.
+- **Single journey, no branching.** The hardcoded script is linear; responses don't branch on what the user records or selects. A real product would use an LLM to generate contextual replies (see [CLAUDE.md](CLAUDE.md) for the roadmap to "DeepDive" phase).
+
+## Files to Customize for Different Scenarios
+
+- **Journey script** → [src/lib/journey.ts](src/lib/journey.ts)
+- **Colors & fonts** → [src/app/globals.css](src/app/globals.css)
+- **Copy (Urdu/English)** → Bilingual strings are inline in each component; search for `.ur` / `.en` keys
+
+## For the Pitch Reel
+
+Film at **390 × 844** (phone size) in landscape. The UI scales to fit and looks crisp at 2× resolution. The journey auto-advances except at three blocking steps:
+
+1. "Talk to me" button — tap to start recording
+2. Voice note — tap to play (or let it auto-advance after playback)
+3. Situation chips — select options and tap send
+
+All animations are orchestrated for camera. Typing pauses feel natural, message reveals are gentle, and the reminder card lands with emphasis.
+
+## Questions?
+
+See [CLAUDE.md](CLAUDE.md) for the full design brief, hard rules, and context. This prototype was built with Next.js, TypeScript, and Tailwind CSS, ready to film or hand off to the real DeepDive phase (which will add Gemini integration, real speech-to-text, hospital booking, and actual WhatsApp deployment).
+
+---
+
+**Saheli guides you. It does not diagnose. Always see a doctor.**
